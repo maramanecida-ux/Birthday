@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Wishes for you</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="wishes">
+  <div class="container">
+    <h1>Make a wish ✨</h1>
+    <div id="wishes">
+      <p>May all your dreams come true!</p>
+      <p>Health, happiness and love always.</p>
+      <p>Another 365 days of awesome memories.</p>
+    </div>
+    <button onclick="location.href='pop.html'">Next →</button>
+  </div>
+</body>
+</html>

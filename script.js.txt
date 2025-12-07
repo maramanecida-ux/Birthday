@@ -1,0 +1,51 @@
+// ---------- blow detection ----------
+const candle=document.getElementById('candle');
+const blowText=document.getElementById('blow-text');
+if (candle){                       // only runs on index.html
+  navigator.mediaDevices.getUserMedia({audio:true})
+    .then(stream=>{
+      const audioCtx=new AudioContext();
+      const source=audioCtx.createMediaStreamSource(stream);
+      const analyser=audioCtx.createAnalyser();
+      source.connect(analyser);
+      analyser.fftSize=512;
+      const data=new Uint8Array(analyser.frequencyBinCount);
+
+      function checkBlow(){
+        analyser.getByteFrequencyData(data);
+        let sum=0;
+        for(let v of data) sum+=v;
+        let avg=sum/data.length;
+        if (avg>60){               // threshold for "blow"
+          candle.style.display='none';
+          blowText.textContent='Nice blow! Redirecting…';
+          setTimeout(()=>location.href='blow.html',1200);
+        }else{
+          requestAnimationFrame(checkBlow);
+        }
+      }
+      checkBlow();
+    })
+   .catch(err=>{
+      // fallback: click to blow
+      candle.style.cursor='pointer';
+      candle.onclick=()=>{
+        candle.style.display='none';
+        blowText.textContent='Redirecting…';
+        setTimeout(()=>location.href='blow.html',800);
+      };
+   });
+}
+
+// ---------- balloon pop ----------
+document.querySelectorAll('.balloon').forEach(b=>{
+  b.onclick=function(){
+    this.style.transition='transform .3s';
+    this.style.transform='scale(1.5)';
+    setTimeout(()=>this.remove(),300);
+    // when last balloon gone → final page
+    if(document.querySelectorAll('.balloon').length===1){
+      setTimeout(()=>location.href='pop.html',600);
+    }
+  };
+});

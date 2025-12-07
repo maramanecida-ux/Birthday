@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Happy Birthday!</h1>
+
+    <!-- floating balloons -->
+    <div id="balloons">
+      <div class="balloon" style="--c:#ff00ff">🎈</div>
+      <div class="balloon" style="--c:#9400d3">🎈</div>
+      <div class="balloon" style="--c:#ff1493">🎈</div>
+      <div class="balloon" style="--c:#8b008b">🎈</div>
+      <div class="balloon" style="--c:#ff00ff">🎈</div>
+    </div>
+
+    <!-- cake with candle -->
+    <div id="cake-wrapper">
+      <div id="cake">🎂</div>
+      <div id="candle">🕯️</div>
+      <p id="blow-text">Blow the candle! 🔊</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
